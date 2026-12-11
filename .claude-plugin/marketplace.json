@@ -5,8 +5,8 @@
     "url": "https://deusproof.com"
   },
   "metadata": {
-    "description": "The DEUSPROOF notary for Claude Code — prove you made it first.",
-    "version": "1.0.3"
+    "description": "The DEUSPROOF open registry for Claude Code: prove you made it first.",
+    "version": "1.0.4"
   },
   "plugins": [
     {

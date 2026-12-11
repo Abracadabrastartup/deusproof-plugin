@@ -1,6 +1,6 @@
 ---
 description: Timestamp what you just made so you can prove you had it first (content stays private)
-argument-hint: [file path or text — defaults to what we just made]
+argument-hint: "[file path or text — defaults to what we just made]"
 ---
 
 Notarize: $ARGUMENTS

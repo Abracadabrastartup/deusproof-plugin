@@ -1,6 +1,6 @@
 ---
 description: Check whether something like this is already on the public ledger, before you publish it
-argument-hint: [text, file path, or SHA-256 — defaults to what we just made]
+argument-hint: "[text, file path, or SHA-256 — defaults to what we just made]"
 ---
 
 Search the DEUSPROOF ledger for prior art on: $ARGUMENTS
