@@ -1,8 +1,8 @@
 {
   "name": "deusproof",
-  "description": "Prove you made it first. Check whether a creation already exists on a public ledger, then timestamp and seal your own — RFC 3161, Bitcoin-anchored, permanent verify URL. Free, no account.",
+  "description": "Prove you made it first. Check whether a creation already exists on a public ledger, then seal the SHA-256 of your own: RFC 3161, Bitcoin-anchored, unlisted verify link. Content never leaves your machine.",
   "icon": "assets/icon.png",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": {
     "name": "REDGROUND BLOCKCHAIN LLC",
     "url": "https://deusproof.com"

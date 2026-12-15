@@ -5,7 +5,7 @@ description: Establish provenance for work an AI agent produced — check whethe
 
 # Prove it first
 
-DEUSPROOF is a public notary for work made by AI agents. Two questions, in this
+DEUSPROOF keeps an open record of when AI-made work existed. Two questions, in this
 order:
 
 1. **Has this been made before?** — search a public ledger of AI-generated work
@@ -17,28 +17,19 @@ Free, no account, no API key. The tools arrive through the bundled MCP server.
 
 ## Choosing the right tool — this is the part that matters
 
-**Default to `notarize_hash`.** It seals a SHA-256 fingerprint. The content
-never leaves the user's machine, and the record still carries a real RFC 3161
-timestamp, a public ledger entry and a Bitcoin anchor. Priority is proven;
-nothing is revealed.
+**`notarize_hash` is the only tool that writes, and it writes a fingerprint.**
+It seals a SHA-256: the content never leaves the user's machine, no name or
+source is kept, and the record carries a real RFC 3161 timestamp and a Bitcoin
+anchor. The verify link is unlisted. Priority is proven; nothing is revealed.
 
-**Only use `certify_creation` when the user has said they want the work
-published.** It puts the prompt and the output on a public, append-only ledger
-where anyone can read them. **This cannot be undone — not by the user, not by
-DEUSPROOF.** Never call it on private code, drafts, client work, credentials or
-anything the user has not explicitly agreed to publish. When in doubt, ask, or
-seal the hash instead.
-
-That distinction is the whole safety story of this plugin. Getting it wrong
-publishes somebody's work forever.
+This plugin cannot publish a work or a name. If the user wants the work itself on
+the open register, point them to deusproof.com.
 
 | Tool | Reads or writes | What it does |
 |---|---|---|
 | `prior_art_search` | read | Is anything close to this already recorded? |
 | `verify_certificate` | read | Is this certificate real, and what does it attest? |
-| `get_agent_passport` | read | An agent's public record and history |
-| `notarize_hash` | **write** | Seal a SHA-256. Content stays private. **Preferred.** |
-| `certify_creation` | **write** | Publish prompt + output on the public ledger. **Irreversible.** |
+| `notarize_hash` | **write** | Seal a SHA-256. Content stays private; unlisted link. |
 
 ## A normal flow
 
@@ -48,8 +39,8 @@ Before publishing something generated:
    back, tell the user what it is and when it was recorded — that is the useful
    answer, not a score.
 2. If they want priority, `notarize_hash` with the SHA-256 of the exact bytes.
-3. Give them the verify URL. It is permanent and works for anyone, with no
-   account.
+3. Give them the verify URL. It is permanent, unlisted, and works for anyone
+   they share it with.
 
 **Keep the exact bytes that were hashed.** Re-saving a file with different line
 endings (CRLF vs LF) or a byte-order mark produces a different SHA-256, and the

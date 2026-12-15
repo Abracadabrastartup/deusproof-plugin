@@ -32,19 +32,17 @@ and one MCP server, ~207 tokens always-on.
 | `/notarize` | Seal a SHA-256 so you can prove when it existed. Content stays on your machine. |
 
 Plus a skill that teaches Claude when provenance is worth raising on its own —
-before you publish, ship or announce generated work — and nine MCP tools for
-searching, sealing, verifying and looking up an agent's public record.
+before you publish, ship or announce generated work — and three MCP tools for
+searching, sealing a fingerprint and verifying a certificate.
 
-## Content stays private unless you ask otherwise
+## Content stays private
 
-`notarize_hash` is the default and sends only a SHA-256 fingerprint. Your content
-never leaves your machine, and the record still carries a real RFC 3161
-timestamp, a public ledger entry and a Bitcoin anchor.
+`notarize_hash` sends only a SHA-256 fingerprint. Your content never leaves your
+machine, no name or source is kept, and the record still carries a real RFC 3161
+timestamp and a Bitcoin anchor. The verify link is unlisted.
 
-`certify_creation` is the other one — it publishes the prompt and output on a
-public, append-only ledger. **That cannot be undone by anyone, including us.**
-The bundled skill instructs Claude to prefer the hash and never to publish
-content on its own initiative.
+This plugin cannot publish your work or your name. Publishing a work on the open
+register is done at deusproof.com, by you, on purpose.
 
 ## What a record proves — and what it does not
 
