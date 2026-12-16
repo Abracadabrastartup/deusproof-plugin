@@ -21,8 +21,7 @@ Free, no account, no API key.
 It connects to the hosted MCP server at `https://deusproof.com/mcp/private`. There is
 nothing to configure: no API key, no account.
 
-Verified on Claude Code: installs from this repo and resolves to three skills
-and one MCP server, ~207 tokens always-on.
+It adds two commands, one skill and one MCP server.
 
 ## What you get
 
@@ -46,6 +45,8 @@ Every tool call goes to deusproof.com over HTTPS:
 - `verify_certificate` sends a certificate ID.
 
 The file or text you seal is not sent: Claude hashes it on your machine first.
+As with any web request, our server also sees your IP address and client name;
+the privacy policy below says what is kept and for how long.
 
 This plugin cannot publish your work or your name. Publishing a work on the open
 register is done at deusproof.com, by you, on purpose.

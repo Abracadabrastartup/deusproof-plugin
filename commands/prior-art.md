@@ -21,4 +21,5 @@ Then report, in this order:
 2. **If nothing matched**, say so plainly and offer `/notarize` to seal priority
    now — but do not run it unasked.
 
-This is a read. Nothing is written to the ledger and nothing is published.
+This is a read: the text or SHA-256 is sent to deusproof.com to run the search,
+but nothing is written to the ledger and nothing is published.
