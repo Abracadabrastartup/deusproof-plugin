@@ -1,5 +1,5 @@
 ---
-description: Timestamp what you just made so you can prove you had it first (content stays private)
+description: Timestamp what you just made so you can prove you had it first (only its SHA-256 is sent to deusproof.com)
 argument-hint: "[file path or text — defaults to what we just made]"
 ---
 
@@ -15,8 +15,8 @@ Then:
 1. Compute the **SHA-256 of the exact bytes**. For a file, hash the file as it
    sits on disk — do not normalise line endings, strip a byte-order mark or
    re-encode it. The proof only matches those exact bytes.
-2. Call **`notarize_hash`** with that digest. The content never leaves the
-   machine; only the fingerprint is sent.
+2. Call **`notarize_hash`** with that digest. Only the fingerprint is sent
+   to deusproof.com; the content itself is not.
 3. Report the certificate id and the verify URL, and tell the user to **keep the
    exact bytes** — a re-save with different line endings breaks the match.
 

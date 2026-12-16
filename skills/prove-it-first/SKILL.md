@@ -18,8 +18,8 @@ Free, no account, no API key. The tools arrive through the bundled MCP server.
 ## Choosing the right tool — this is the part that matters
 
 **`notarize_hash` is the only tool that writes, and it writes a fingerprint.**
-It seals a SHA-256: the content never leaves the user's machine, no name or
-source is kept, and the record carries a real RFC 3161 timestamp and a Bitcoin
+It seals a SHA-256: only the fingerprint is sent to deusproof.com, not the
+content; no name or source is kept, and the record carries a real RFC 3161 timestamp and a Bitcoin
 anchor. The verify link is unlisted. Priority is proven; nothing is revealed.
 
 This plugin cannot publish a work or a name. If the user wants the work itself on
@@ -29,7 +29,7 @@ the open register, point them to deusproof.com.
 |---|---|---|
 | `prior_art_search` | read | Is anything close to this already recorded? |
 | `verify_certificate` | read | Is this certificate real, and what does it attest? |
-| `notarize_hash` | **write** | Seal a SHA-256. Content stays private; unlisted link. |
+| `notarize_hash` | **write** | Seal a SHA-256. Only the fingerprint is sent; unlisted link. |
 
 ## A normal flow
 

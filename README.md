@@ -18,8 +18,8 @@ Free, no account, no API key.
 /plugin install deusproof@deusproof
 ```
 
-It connects to the hosted MCP server at `https://deusproof.com/mcp`. Nothing runs
-locally and there is nothing to configure — no API key, no account.
+It connects to the hosted MCP server at `https://deusproof.com/mcp/private`. There is
+nothing to configure: no API key, no account.
 
 Verified on Claude Code: installs from this repo and resolves to three skills
 and one MCP server, ~207 tokens always-on.
@@ -29,17 +29,23 @@ and one MCP server, ~207 tokens always-on.
 | Command | What it does |
 |---|---|
 | `/prior-art` | Is anything close to this already on the ledger? |
-| `/notarize` | Seal a SHA-256 so you can prove when it existed. Content stays on your machine. |
+| `/notarize` | Seal a SHA-256 so you can prove when it existed. Only the fingerprint is sent. |
 
 Plus a skill that teaches Claude when provenance is worth raising on its own —
 before you publish, ship or announce generated work — and three MCP tools for
 searching, sealing a fingerprint and verifying a certificate.
 
-## Content stays private
+## What is sent, and where
 
-`notarize_hash` sends only a SHA-256 fingerprint. Your content never leaves your
-machine, no name or source is kept, and the record still carries a real RFC 3161
-timestamp and a Bitcoin anchor. The verify link is unlisted.
+Every tool call goes to deusproof.com over HTTPS:
+
+- `prior_art_search` sends the text or SHA-256 you search for.
+- `notarize_hash` sends a SHA-256 fingerprint and nothing else. It is recorded in
+  DEUSPROOF's append-only log with an RFC 3161 timestamp and a Bitcoin anchor. No
+  name or source is kept, and the verify link is unlisted.
+- `verify_certificate` sends a certificate ID.
+
+The file or text you seal is not sent: Claude hashes it on your machine first.
 
 This plugin cannot publish your work or your name. Publishing a work on the open
 register is done at deusproof.com, by you, on purpose.
