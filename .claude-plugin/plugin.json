@@ -1,8 +1,8 @@
 {
   "name": "deusproof",
-  "description": "Prove you made it first. Check whether a creation already exists on a public ledger, then seal the SHA-256 of your own: RFC 3161, Bitcoin-anchored, unlisted verify link. Sends to deusproof.com only the search query, the SHA-256 you seal or a certificate ID; the file itself is not sent.",
+  "description": "Prove you made it first. Check whether a creation already exists on a public ledger, then seal the SHA-256 of your own: RFC 3161, Bitcoin-anchored, unlisted verify link. Sends to deusproof.com the search query, the SHA-256 you seal or a certificate ID.",
   "icon": "assets/icon.png",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "author": {
     "name": "REDGROUND BLOCKCHAIN LLC",
     "url": "https://deusproof.com"

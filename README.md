@@ -28,7 +28,7 @@ It adds two commands, one skill and one MCP server.
 | Command | What it does |
 |---|---|
 | `/prior-art` | Is anything close to this already on the ledger? |
-| `/notarize` | Seal a SHA-256 so you can prove when it existed. Only the fingerprint is sent. |
+| `/notarize` | Seal a SHA-256 so you can prove when it existed. Sends that SHA-256 to deusproof.com. |
 
 Plus a skill that teaches Claude when provenance is worth raising on its own —
 before you publish, ship or announce generated work — and three MCP tools for
@@ -39,12 +39,13 @@ searching, sealing a fingerprint and verifying a certificate.
 Every tool call goes to deusproof.com over HTTPS:
 
 - `prior_art_search` sends the text or SHA-256 you search for.
-- `notarize_hash` sends a SHA-256 fingerprint and nothing else. It is recorded in
+- `notarize_hash` sends a SHA-256 fingerprint. It is recorded in
   DEUSPROOF's append-only log with an RFC 3161 timestamp and a Bitcoin anchor. No
   name or source is kept, and the verify link is unlisted.
 - `verify_certificate` sends a certificate ID.
 
-The file or text you seal is not sent: Claude hashes it on your machine first.
+To seal a file or text, Claude computes its SHA-256 and sends that SHA-256 to
+deusproof.com.
 As with any web request, our server also sees your IP address and client name;
 the privacy policy below says what is kept and for how long.
 
